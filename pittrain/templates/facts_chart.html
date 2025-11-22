@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Facts Chart</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <!-- Chart.js 4.x CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Facts Added Over Time</h1>
+
+<div class="chart-container">
+    <canvas id="myBarChart"></canvas>
+</div>
+
+<div class="chart-container">
+    <canvas id="myLineChart"></canvas>
+</div>
+
+<script>
+    window.chartLabels = JSON.parse('{{ labels|safe }}');
+    window.chartData   = JSON.parse('{{ data|safe }}');
+</script>
+
+<script src="{% static 'app.js' %}"></script>
+</body>
+</html>
